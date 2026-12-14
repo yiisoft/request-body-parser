@@ -16,7 +16,7 @@ interface ParserInterface
      *
      * @throws ParserException when parsing can not be done.
      *
-     * @return array|object|null Parsing result.
+     * @return array<mixed>|object|null Parsing result.
      */
     public function parse(string $rawBody);
 }

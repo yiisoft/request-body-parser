@@ -25,7 +25,7 @@ final class JsonParser implements ParserInterface
      * @param int $depth Maximum JSON recursion depth.
      * @param int $options JSON decoding options. {@see json_decode()}.
      *
-     * @psalm-param int<1, 2147483647> $depth
+     * @param int<1, 2147483647> $depth
      */
     public function __construct(
         private readonly bool $convertToAssociativeArray = true,
