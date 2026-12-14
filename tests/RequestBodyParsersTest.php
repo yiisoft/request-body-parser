@@ -95,7 +95,11 @@ final class RequestBodyParsersTest extends TestCase
         $response = $bodyParser->process($this->createMockRequest('application/json', $rawBody), $requestHandler);
 
         $this->assertSame(Status::BAD_REQUEST, $response->getStatusCode());
-        $this->assertSame(Status::TEXTS[Status::BAD_REQUEST] . "\nInvalid JSON data in request body: Syntax error", (string) $response->getBody());
+        // Since PHP 8.6, `json_last_error_msg()` adds " near location ..." to the message.
+        $this->assertStringStartsWith(
+            Status::TEXTS[Status::BAD_REQUEST] . "\nInvalid JSON data in request body: Syntax error",
+            (string) $response->getBody(),
+        );
     }
 
     public function testWithoutBadRequestResponse(): void
