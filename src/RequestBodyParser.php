@@ -32,8 +32,7 @@ final class RequestBodyParser implements MiddlewareInterface
     private BadRequestHandlerInterface $badRequestHandler;
 
     /**
-     * @var string[]
-     * @psalm-var array<string, string>
+     * @var array<string, string>
      */
     private array $parsers = [
         'application/json' => JsonParser::class,
@@ -131,12 +130,10 @@ final class RequestBodyParser implements MiddlewareInterface
         return $handler->handle($request);
     }
 
-    /**
-     * @psalm-suppress MixedInferredReturnType, MixedReturnStatement
-     */
     private function getParser(?string $contentType): ?ParserInterface
     {
         if ($contentType !== null && array_key_exists($contentType, $this->parsers)) {
+            /** @phpstan-ignore return.type */
             return $this->container->get($this->parsers[$contentType]);
         }
         return null;
