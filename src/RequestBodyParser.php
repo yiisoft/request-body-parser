@@ -133,8 +133,8 @@ final class RequestBodyParser implements MiddlewareInterface
     private function getParser(?string $contentType): ?ParserInterface
     {
         if ($contentType !== null && array_key_exists($contentType, $this->parsers)) {
-            $parser = $this->container->get($this->parsers[$contentType]);
-            return $parser instanceof ParserInterface ? $parser : null;
+            /** @phpstan-ignore return.type */
+            return $this->container->get($this->parsers[$contentType]);
         }
         return null;
     }

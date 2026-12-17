@@ -8,6 +8,5 @@ use RuntimeException;
 
 /**
  * Exception during parsing request.
- *
  */
 class ParserException extends RuntimeException {}
