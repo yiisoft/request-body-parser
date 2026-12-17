@@ -22,6 +22,8 @@ use Yiisoft\Request\Body\RequestBodyParser;
 use Yiisoft\Request\Body\Tests\Support\RequestCatcher;
 use Yiisoft\Test\Support\Container\SimpleContainer;
 
+use const PHP_VERSION_ID;
+
 final class RequestBodyParsersTest extends TestCase
 {
     public function testWithParser(): void
@@ -95,9 +97,10 @@ final class RequestBodyParsersTest extends TestCase
         $response = $bodyParser->process($this->createMockRequest('application/json', $rawBody), $requestHandler);
 
         $this->assertSame(Status::BAD_REQUEST, $response->getStatusCode());
-        // Since PHP 8.6, `json_last_error_msg()` adds " near location ..." to the message.
-        $this->assertStringStartsWith(
-            Status::TEXTS[Status::BAD_REQUEST] . "\nInvalid JSON data in request body: Syntax error",
+
+        $expectedMessage = PHP_VERSION_ID >= 80600 ? 'Syntax error near location 1:10' : 'Syntax error';
+        $this->assertSame(
+            Status::TEXTS[Status::BAD_REQUEST] . "\nInvalid JSON data in request body: $expectedMessage",
             (string) $response->getBody(),
         );
     }
