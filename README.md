@@ -18,7 +18,7 @@ server request body selecting the parser according to the server request mime ty
 
 ## Requirements
 
-- PHP 8.1 - 8.5.
+- PHP 8.1 - 8.6.
 
 ## Installation
 
