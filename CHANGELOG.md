@@ -1,10 +1,10 @@
 # Yii Request Body Parser Change Log
 
-## 1.2.2 under development
+## 1.2.2 December 17, 2026
 
-- Enh #62: Add PHP 8.6 support (@dyaskur)
 - Chg #61: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Enh #54: Explicitly import classes, functions, and constants in "use" section (@vjik)
+- Enh #62: Add PHP 8.6 support (@dyaskur)
 
 ## 1.2.1 December 21, 2025
 
