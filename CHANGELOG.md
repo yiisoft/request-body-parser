@@ -1,5 +1,9 @@
 # Yii Request Body Parser Change Log
 
+## 1.2.3 under development
+
+- no changes in this release.
+
 ## 1.2.2 December 17, 2026
 
 - Chg #61: Replace Psalm with PHPStan (@dyaskur, @vjik)
